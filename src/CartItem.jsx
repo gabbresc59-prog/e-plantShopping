@@ -1,17 +1,21 @@
-import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { removeItem, updateQuantity } from './CartSlice';
-import './CartItem.css';
+import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { removeItem, updateQuantity } from "./CartSlice";
+import "./CartItem.css";
 
 const cartItem = ({ onContinueShopping }) => {
   const cart = useSelector(state => state.cart.items);
   const dispatch = useDispatch();
+  console.log("Inside cartItem");
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
     let total = 0;
-    cart.items.forEach((item) => {
-        total += item.quantity * parseFloat(item.cost.substring(1));
+    console.log("Inside calculateTotalAmount. Cart = ", cart);
+    cart.forEach((item) => {
+        if (item.quantity > 0) {
+            total += item.quantity * parseFloat(item.cost.substring(1));
+        }
     });
     return total;
   };
@@ -39,6 +43,7 @@ const cartItem = ({ onContinueShopping }) => {
   };
 
   const handleRemove = (item) => {
+    dispatch(removeItem(item.name));
   };
 
   // Calculate total cost based on quantity for an item
