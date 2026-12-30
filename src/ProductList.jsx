@@ -336,7 +336,7 @@ function ProductList({ onHomeClick }) {
                 </div>
             ) : (
                 <div>
-                    <CartItem totalQuantity={totalQuantity} onContinueShopping={handleContinueShopping} />
+                    <CartItem plantsList={plantsArray} onContinueShopping={handleContinueShopping} />
                 </div>
             )}
         </div>

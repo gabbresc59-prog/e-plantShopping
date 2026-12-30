@@ -3,8 +3,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeItem, updateQuantity } from "./CartSlice";
 import "./CartItem.css";
 
-const CartItem = ({ totalQuantity, onContinueShopping }) => {
-  console.log("Inside cartItem, quantity = ", totalQuantity);
+const CartItem = ({ plantsList, onContinueShopping }) => {
+  console.log("Inside cartItem");
   const cart = useSelector(state => state.cart.items);
   const [addedToCart, setAddedToCart] = useState({});
   const dispatch = useDispatch();
@@ -44,11 +44,18 @@ const CartItem = ({ totalQuantity, onContinueShopping }) => {
   };
 
   const handleRemove = (item) => {
-    setAddedToCart((prevState) => ({ // Update the local state to reflect that the product has been added
-        ...prevState, // Spread the previous state to retain existing entries
-        [item.name]: false, // Set the current product's name as a key with value 'true' to mark it as added
-    }));
     dispatch(removeItem(item.name));
+    console.log("After removeItem. plantsList = ", plantsList);
+    plantsList.map((category, index) => {
+        let product = category.plants.find(products => products.name === item.name);
+        if (product) {
+            console.log ("Found Product = ", product, " Added to cart = ", addedToCart[product.name]);
+            setAddedToCart((prevState) => ({ // Update the local state to reflect that the product has been added
+                ...prevState, // Spread the previous state to retain existing entries
+                [product.name]: false, // Set the current product's name as a key with value 'false' to mark it as removed
+            }));
+        }
+    });
   };
 
   // Calculate total cost based on quantity for an item
@@ -82,7 +89,7 @@ const CartItem = ({ totalQuantity, onContinueShopping }) => {
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />
-        <button className="get-started-button1">Checkout</button>
+        <button className="get-started-button1" onClick={(e) => handleCheckoutShopping(e)}>Checkout</button>
       </div>
     </div>
   );
