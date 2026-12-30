@@ -1,16 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { removeItem, updateQuantity } from "./CartSlice";
 import "./CartItem.css";
 
-const cartItem = ({ onContinueShopping }) => {
+const CartItem = ({ totalQuantity, onContinueShopping }) => {
+  console.log("Inside cartItem, quantity = ", totalQuantity);
   const cart = useSelector(state => state.cart.items);
+  const [addedToCart, setAddedToCart] = useState({});
   const dispatch = useDispatch();
-  console.log("Inside cartItem");
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
-    let total = 0;
+    var total = 0;
     console.log("Inside calculateTotalAmount. Cart = ", cart);
     cart.forEach((item) => {
         if (item.quantity > 0) {
@@ -21,7 +22,7 @@ const cartItem = ({ onContinueShopping }) => {
   };
 
   const handleContinueShopping = (e) => {
-    dispatch(onContinueShopping(e));
+    onContinueShopping(e);
   };
 
   const handleCheckoutShopping = (e) => {
@@ -43,6 +44,10 @@ const cartItem = ({ onContinueShopping }) => {
   };
 
   const handleRemove = (item) => {
+    setAddedToCart((prevState) => ({ // Update the local state to reflect that the product has been added
+        ...prevState, // Spread the previous state to retain existing entries
+        [item.name]: false, // Set the current product's name as a key with value 'true' to mark it as added
+    }));
     dispatch(removeItem(item.name));
   };
 
@@ -83,6 +88,6 @@ const cartItem = ({ onContinueShopping }) => {
   );
 };
 
-export default cartItem;
+export default CartItem;
 
 
