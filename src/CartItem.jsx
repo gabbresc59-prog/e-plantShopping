@@ -3,10 +3,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeItem, updateQuantity } from "./CartSlice";
 import "./CartItem.css";
 
-const CartItem = ({ plantsList, onContinueShopping }) => {
+const CartItem = ({ plantsList, onContinueShopping, addedToCart, setAddedToCart }) => {
   console.log("Inside cartItem");
   const cart = useSelector(state => state.cart.items);
-  const [addedToCart, setAddedToCart] = useState({});
   const dispatch = useDispatch();
 
   // Calculate total amount for all products in the cart
